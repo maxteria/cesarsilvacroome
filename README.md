@@ -28,10 +28,9 @@ El `id` de cada propuesta es parte del enlace que se comparte por WhatsApp (`/#v
 
 El retrato y el logo se recortaron del flyer de campaña. Si aparecen los originales en alta, se reemplazan en `src/assets/` con el mismo nombre.
 
-## Deploy
+## Deploy en Cloudflare
 
-```bash
-npx wrangler deploy
-```
-
-`wrangler.json` corre el build y publica `dist/`.
+- Dirección actual: <https://cesarsilvacroome.cesarsilvacroome.workers.dev>
+- Worker `cesarsilvacroome`, en la cuenta de Cloudflare `cesarsilvacroome`.
+- Workers Builds está conectado a este repo: cada push a `main` publica.
+- Deploy manual: `npx wrangler deploy` (corre el build y publica `dist/`).
