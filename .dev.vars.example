@@ -1,0 +1,3 @@
+# Copiar como .dev.vars. Son las claves de prueba públicas de Turnstile: siempre aprueban.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

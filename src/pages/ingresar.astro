@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+const boton = 'min-h-13 bg-violeta-900 px-6 font-bold text-white hover:bg-violeta-700 disabled:opacity-60';
+---
+
+<Base title="Entrar al panel · Te escuchamos" noindex>
+  <main id="contenido" class="contenedor max-w-lg py-16 md:py-24">
+    <h1 class="text-4xl font-extrabold tracking-tight text-violeta-900">Entrar al panel</h1>
+
+    <form id="pedir" class="mt-8 space-y-4" novalidate>
+      <label class="block font-bold">Tu email
+        <input name="email" type="email" autocomplete="email" required class="campo mt-2 font-normal" />
+      </label>
+      <button class={boton}>Enviarme un código</button>
+    </form>
+
+    <form id="entrar" class="mt-8 space-y-4" novalidate hidden>
+      <p>Si ese email está autorizado, en un momento te llega un código de 8 números. Revisá también el correo no deseado.</p>
+      <label class="block font-bold">Código
+        <input name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="campo mt-2 text-2xl tracking-widest tabular-nums" />
+      </label>
+      <button class={boton}>Entrar</button>
+      <button id="volver" type="button" class="ml-3 min-h-11 font-semibold underline underline-offset-4">Pedir otro código</button>
+    </form>
+
+    <div id="turnstile" class="mt-4"></div>
+    <p id="error" role="alert" class="mt-4 font-semibold text-red-800"></p>
+  </main>
+</Base>
+
+<script>
+  import { antispam } from '../scripts/antispam';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const pedir = $<HTMLFormElement>('pedir');
+  const entrar = $<HTMLFormElement>('entrar');
+  const error = $('error');
+  const control = antispam($('turnstile'));
+  pedir.addEventListener('focusin', control.preparar);
+
+  async function enviar(form: HTMLFormElement, accion: string, cuerpo: () => Promise<unknown>) {
+    const boton = form.querySelector('button')!;
+    error.textContent = '';
+    boton.disabled = true;
+    try {
+      const r = await fetch(`/api/ingreso/${accion}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(await cuerpo()),
+      });
+      if (r.ok) return true;
+      error.textContent = (await r.json()).error;
+    } catch {
+      error.textContent = 'No pudimos conectarnos. Probá de nuevo.';
+    } finally {
+      boton.disabled = false;
+    }
+    return false;
+  }
+
+  const mostrar = (codigo: boolean) => {
+    pedir.hidden = codigo;
+    entrar.hidden = !codigo;
+    (codigo ? entrar : pedir).querySelector('input')!.focus();
+  };
+
+  pedir.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = new FormData(pedir).get('email');
+    const ok = await enviar(pedir, 'codigo', async () => ({ email, turnstile: await control.token() }));
+    control.renovar();
+    if (ok) mostrar(true);
+  });
+  entrar.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const codigo = new FormData(entrar).get('codigo');
+    if (await enviar(entrar, 'entrar', async () => ({ codigo }))) location.href = '/panel/';
+  });
+  $('volver').addEventListener('click', () => {
+    entrar.reset();
+    error.textContent = '';
+    mostrar(false);
+  });
+</script>

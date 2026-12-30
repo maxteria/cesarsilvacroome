@@ -81,3 +81,38 @@
 .pie-retrato h1 {
   font-size: var(--nombre);
 }
+
+/* Formularios */
+.campo {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border: 2px solid var(--color-violeta-900);
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 1.0625rem;
+}
+.campo::placeholder {
+  color: #6b5c7a;
+}
+.opcion {
+  display: flex;
+  min-height: 3.25rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid var(--color-violeta-900);
+  background: #fff;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.opcion input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  accent-color: var(--color-violeta-900);
+}
+.opcion:has(:checked) {
+  background: var(--color-violeta-200);
+}

@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   // Si cambia el dominio, cambiar también public/robots.txt.
   site: 'https://cesarsilvacroome.ar',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => !/\/(panel|ingresar)\//.test(url) })],
   vite: { plugins: [tailwindcss()] },
 });

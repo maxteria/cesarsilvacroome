@@ -1,0 +1,213 @@
+---
+import { MAX, TEMAS, TIPOS } from '../data/escucha';
+import { CONTACT } from '../data/site';
+---
+
+<section id="te-escuchamos" class="border-t-2 border-violeta-900 bg-violeta-50">
+  <div class="contenedor grid gap-x-16 gap-y-10 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <div>
+      <h2 class="text-[clamp(2.4rem,5.4vw,4rem)] leading-none font-extrabold tracking-tight text-violeta-900">Te escuchamos</h2>
+      <p class="mt-5 max-w-[34ch] text-xl leading-snug text-balance">
+        Contame qué te duele, qué cambiarías y qué hay que cuidar. Leo todos los mensajes.
+      </p>
+      <p class="mt-3 font-bold">César</p>
+      {
+        CONTACT.whatsapp && (
+          <p class="mt-8 max-w-[40ch]">
+            ¿Preferís mandar un audio?{' '}
+            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener" class="font-semibold text-violeta-700 underline underline-offset-4">
+              Escribime por WhatsApp
+            </a>
+            . Por ahí se ve tu número.
+          </p>
+        )
+      }
+    </div>
+
+    <div>
+      <form id="form-escucha" class="space-y-7" novalidate>
+        <fieldset>
+          <legend class="font-bold">¿Qué nos querés contar?</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            {
+              Object.entries(TIPOS).map(([valor, nombre], i) => (
+                <label class="opcion">
+                  <input type="radio" name="tipo" value={valor} checked={i === 0} />
+                  {nombre}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="texto" class="font-bold">Tu mensaje</label>
+          <textarea id="texto" name="texto" rows="5" maxlength={MAX.texto} required class="campo mt-3" aria-describedby="error-escucha"></textarea>
+        </div>
+
+        <div>
+          <label for="tema" class="font-bold">Tema <span class="font-normal">(optativo)</span></label>
+          <select id="tema" name="tema" class="campo mt-3">
+            <option value="">Sin elegir</option>
+            {TEMAS.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+
+        <fieldset>
+          <legend class="font-bold">¿Querés que te respondamos en privado?</legend>
+          <p class="mt-1">Dejanos tu WhatsApp. Si no, tu mensaje llega sin tu nombre y solo podemos responder acá, en la web.</p>
+          <div class="mt-3 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" autocomplete="name" maxlength={MAX.nombre} class="campo mt-1" />
+            </div>
+            <div>
+              <label for="telefono">WhatsApp</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength={MAX.telefono} placeholder="2942 123456" class="campo mt-1" />
+            </div>
+          </div>
+          <label id="acepta" class="mt-4 flex items-start gap-3" hidden>
+            <input type="checkbox" name="acepta" class="mt-1 size-5 shrink-0 accent-violeta-900" />
+            Acepto que la campaña guarde estos datos junto a mi mensaje, solo para leerlo y responderme.
+          </label>
+        </fieldset>
+
+        <div id="turnstile"></div>
+        <p id="error-escucha" role="alert" class="font-semibold text-red-800 empty:hidden"></p>
+
+        <button class="min-h-14 w-full bg-violeta-900 px-8 text-lg font-bold text-white hover:bg-violeta-700 disabled:opacity-60 sm:w-auto">
+          Enviar mensaje
+        </button>
+
+        <details class="text-[0.95rem] leading-relaxed">
+          <summary class="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">Qué hacemos con tu mensaje</summary>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li>Lo leen César y la persona que administra esta web. Nadie más.</li>
+            <li>No guardamos desde qué dispositivo ni conexión escribís. Para frenar mensajes automáticos usamos un control de Cloudflare.</li>
+            <li>Nunca publicamos tu nombre ni tu mensaje. En la web contamos el tema con nuestras palabras.</li>
+            <li>No te sumamos a listas de difusión.</li>
+            <li>Si querés que borremos tus datos, pedilo por este mismo formulario con el teléfono que dejaste.</li>
+            <li>No es un canal de emergencias: ante una urgencia, llamá al 911 o al 107.</li>
+          </ul>
+        </details>
+      </form>
+
+      <div id="gracias" tabindex="-1" class="outline-none" hidden>
+        <p class="text-3xl font-extrabold tracking-tight text-violeta-900">Gracias. Tu mensaje ya llegó.</p>
+        <p id="gracias-detalle" class="mt-3 max-w-[45ch] text-lg"></p>
+        <button id="otro" type="button" class="mt-6 min-h-13 border-2 border-violeta-900 px-6 font-semibold text-violeta-900 hover:bg-violeta-200">
+          Enviar otro mensaje
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="respuestas" class="contenedor pb-16 md:pb-24" hidden>
+    <h2 class="text-[clamp(1.7rem,3.6vw,2.5rem)] leading-tight font-extrabold tracking-tight text-violeta-900">Lo que nos están diciendo</h2>
+    <ul class="mt-8 grid gap-x-16 lg:grid-cols-2"></ul>
+  </div>
+  <template id="respuesta-modelo">
+    <li class="border-t-2 border-violeta-900 pt-5 pb-10">
+      <p data-tema class="font-semibold text-violeta-700"></p>
+      <p data-planteo class="mt-2 text-xl leading-snug font-bold whitespace-pre-line text-violeta-900"></p>
+      <p data-respuesta class="mt-3 max-w-[62ch] leading-relaxed whitespace-pre-line"></p>
+      <p class="mt-2 font-bold">César</p>
+      <p data-sumada class="cinta mt-4 w-fit bg-violeta-900 py-2 pr-14 pl-4 font-semibold text-white">Sumada por un vecino</p>
+    </li>
+  </template>
+</section>
+
+<script>
+  import { antispam } from '../scripts/antispam';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('form-escucha');
+  const error = $('error-escucha');
+  const acepta = $('acepta');
+  const boton = form.querySelector('button')!;
+  const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+  // Se carga recién cuando la persona empieza a usar el formulario.
+  const control = antispam($('turnstile'));
+  form.addEventListener('focusin', control.preparar);
+  form.addEventListener('pointerdown', control.preparar);
+
+  const conDatos = () => !!(campo('nombre').value.trim() || campo('telefono').value.trim());
+  form.addEventListener('input', () => {
+    acepta.hidden = !conDatos();
+    error.textContent = '';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.textContent = '';
+    if (campo('texto').value.trim().length < 5) {
+      error.textContent = 'Contanos un poco más en el mensaje.';
+      campo('texto').focus();
+      return;
+    }
+    if (conDatos() && !campo('acepta').checked) {
+      acepta.hidden = false;
+      error.textContent = 'Para dejar tus datos, marcá que aceptás que los guardemos.';
+      campo('acepta').focus();
+      return;
+    }
+    boton.disabled = true;
+    boton.textContent = 'Enviando…';
+    try {
+      const token = await control.token();
+      const datos = Object.fromEntries(new FormData(form));
+      const r = await fetch('/api/mensajes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...datos, acepta: campo('acepta').checked, turnstile: token }),
+      });
+      if (!r.ok) throw new Error((await r.json()).error);
+      $('gracias-detalle').textContent = campo('telefono').value.trim()
+        ? 'César lo va a leer. Si te respondemos, va a ser al WhatsApp que dejaste.'
+        : 'César lo va a leer. Como no dejaste tu WhatsApp, si respondemos va a ser en esta página.';
+      form.reset();
+      acepta.hidden = true;
+      form.hidden = true;
+      $('gracias').hidden = false;
+      $('gracias').focus();
+    } catch (err) {
+      error.textContent =
+        err instanceof Error && err.message && !(err instanceof TypeError) && !(err instanceof SyntaxError)
+          ? err.message
+          : 'No pudimos enviarlo. Revisá tu conexión y probá de nuevo: tu mensaje sigue acá.';
+    } finally {
+      control.renovar();
+      boton.disabled = false;
+      boton.textContent = 'Enviar mensaje';
+    }
+  });
+
+  $('otro').addEventListener('click', () => {
+    $('gracias').hidden = true;
+    form.hidden = false;
+    campo('texto').focus();
+  });
+
+  // Si no hay respuestas publicadas, la sección no aparece.
+  fetch('/api/respuestas')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((lista: { tema: string | null; planteo: string; respuesta: string; sumada: number }[]) => {
+      const ul = $('respuestas').querySelector('ul')!;
+      for (const r of lista) {
+        const li = $<HTMLTemplateElement>('respuesta-modelo').content.cloneNode(true) as DocumentFragment;
+        const poner = (clave: string, valor: string | null) => {
+          const el = li.querySelector(`[data-${clave}]`)!;
+          if (valor) el.textContent = valor;
+          else el.remove();
+        };
+        poner('tema', r.tema);
+        poner('planteo', r.planteo);
+        poner('respuesta', r.respuesta);
+        if (!r.sumada) li.querySelector('[data-sumada]')!.remove();
+        ul.append(li);
+      }
+      $('respuestas').hidden = lista.length === 0;
+    })
+    .catch(() => {});
+</script>

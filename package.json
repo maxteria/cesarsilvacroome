@@ -10,7 +10,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "dev:completo": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --command \"INSERT OR IGNORE INTO accesos (email) VALUES ('prueba@example.com')\" && wrangler dev --port 4328",
+    "test": "node --test src/data/escucha.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -21,6 +23,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^5.9.3"
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }
