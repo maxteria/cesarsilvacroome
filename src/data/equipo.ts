@@ -5,8 +5,8 @@ export interface Integrante {
 }
 
 // Nombres de la lista oficial. No agregar DNI ni otros datos personales.
+// César encabeza la lista: va aparte, con foto, en Equipo.astro. Acá siguen del 2 en adelante.
 export const TITULARES: Integrante[] = [
-  { nombre: 'César Augusto Silva Croome' },
   { nombre: 'Andrea Fabiana Tourn' },
   { nombre: 'Pedro Mario Soto' },
   { nombre: 'Diana Belén Cuevas' },
