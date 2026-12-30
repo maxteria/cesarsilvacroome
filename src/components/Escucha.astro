@@ -99,6 +99,18 @@ import { CONTACT } from '../data/site';
           Enviar otro mensaje
         </button>
       </div>
+
+      {
+        CONTACT.email && (
+          <p class="mt-6 border-t-2 border-violeta-200 pt-5">
+            ¿Preferís escribir un correo? Mandalo a{' '}
+            <a href={`mailto:${CONTACT.email}`} class="inline-block py-1 font-semibold break-words text-violeta-700 underline underline-offset-4">
+              {CONTACT.email}
+            </a>
+            . Por ahí se ve tu dirección.
+          </p>
+        )
+      }
     </div>
   </div>
 

@@ -11,7 +11,7 @@ export const SITE = {
 export const CONTACT = {
   /** Solo números, con código de país. Ej.: 5492942000000 */
   whatsapp: '',
-  email: '',
+  email: 'hola@cesarsilvacroome.ar',
   instagram: '',
   facebook: '',
 };
