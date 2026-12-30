@@ -1,17 +1,70 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/lla-neuquen.png';
+
+const secciones = [
+  { href: '/#propuestas', nombre: 'Propuestas' },
+  { href: '/#te-escuchamos', nombre: 'Te escuchamos' },
+  { href: '/#equipo', nombre: 'El equipo' },
+  { href: '/#compromiso', nombre: 'Compromiso' },
+];
+const enlace = 'min-h-11 items-center px-2 underline-offset-8 hover:underline';
 ---
 
 <header class="oscuro sticky top-0 z-40 bg-violeta-900 text-white">
   <div class="contenedor flex h-18 items-center justify-between gap-2">
-    <a href="/" aria-label="La Libertad Avanza Neuquén, ir al inicio" class="shrink-0">
-      <Image src={logo} alt="" width={186} densities={[1, 2]} loading="eager" class="h-11 w-auto min-[380px]:h-13" />
+    {/* La marca es César; el partido lo acompaña: en texto en el celular, con su logo cuando hay lugar. */}
+    <a href="/" aria-label="César Silva Croome, La Libertad Avanza. Ir al inicio" class="flex min-h-11 shrink-0 items-center gap-4">
+      <span class="block text-[0.9rem] leading-[1.1] font-light tracking-tight whitespace-nowrap uppercase min-[390px]:text-base md:text-xl">
+        César <br class="md:hidden" /><strong class="font-extrabold">Silva Croome</strong>
+        <span class="mt-1 block text-[0.7rem] font-medium tracking-normal text-violeta-200 normal-case min-[390px]:text-xs md:hidden">
+          La Libertad Avanza
+        </span>
+      </span>
+      <span class="hidden border-l border-white/30 pl-4 md:block">
+        <Image src={logo} alt="" width={120} densities={[1, 2]} loading="eager" class="h-10 w-auto" />
+      </span>
     </a>
-    <nav aria-label="Principal" class="flex items-center text-sm min-[380px]:gap-1 min-[380px]:text-[0.95rem] font-semibold sm:gap-4">
-      <a href="/#propuestas" class="flex min-h-11 items-center px-1.5 min-[380px]:px-2 underline-offset-8 hover:underline">Propuestas</a>
-      <a href="/#compromiso" class="hidden sm:flex min-h-11 items-center px-1.5 min-[380px]:px-2 underline-offset-8 hover:underline">Compromiso</a>
-      <a href="/#te-escuchamos" class="flex min-h-11 items-center px-1.5 min-[380px]:px-2 underline-offset-8 hover:underline">Te escuchamos</a>
+
+    <nav aria-label="Principal" class="flex items-center gap-1 text-[0.85rem] font-semibold min-[390px]:text-[0.95rem] sm:gap-3">
+      <a href="/#propuestas" class:list={['hidden min-[500px]:flex', enlace]}>Propuestas</a>
+      <a href="/#equipo" class:list={['hidden lg:flex', enlace]}>El equipo</a>
+      <a href="/#compromiso" class:list={['hidden lg:flex', enlace]}>Compromiso</a>
+      <a
+        href="/#te-escuchamos"
+        class="hidden min-h-11 items-center bg-white px-2.5 whitespace-nowrap text-violeta-900 hover:bg-violeta-200 min-[360px]:flex min-[390px]:px-3 sm:px-5"
+      >
+        Te escuchamos
+      </a>
+      <details id="menu" class="lg:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center px-2 underline-offset-8 hover:underline [&::-webkit-details-marker]:hidden">
+          Menú
+        </summary>
+        <ul class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/20 bg-violeta-900 pb-4 shadow-[0_1.5rem_2rem_-1rem_rgb(34_14_58/0.6)]">
+          {
+            secciones.map((s) => (
+              <li class="contenedor">
+                <a href={s.href} class="flex min-h-14 items-center border-b border-white/20 text-xl font-bold underline-offset-8 hover:underline">
+                  {s.nombre}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
     </nav>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#menu')!;
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>
