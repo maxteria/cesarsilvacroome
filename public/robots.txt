@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cesarsilvacroome.cesarsilvacroome.workers.dev/sitemap-index.xml
+Sitemap: https://cesarsilvacroome.ar/sitemap-index.xml
