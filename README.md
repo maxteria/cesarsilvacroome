@@ -32,5 +32,5 @@ El retrato y el logo se recortaron del flyer de campaña. Si aparecen los origin
 
 - Dirección actual: <https://cesarsilvacroome.cesarsilvacroome.workers.dev>
 - Worker `cesarsilvacroome`, en la cuenta de Cloudflare `cesarsilvacroome`.
-- Workers Builds está conectado a este repo: cada push a `main` publica.
+- Workers Builds está conectado a este repo: cada push a `main` publica. Requiere que la app «Cloudflare Workers and Pages» de GitHub tenga acceso a `cesarsilvacroome`.
 - Deploy manual: `npx wrangler deploy` (corre el build y publica `dist/`).
