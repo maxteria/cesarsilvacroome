@@ -1,0 +1,36 @@
+---
+import { CIERRE, ETAPAS } from '../data/cien-dias';
+---
+
+<section id="primeros-100-dias" class="oscuro bg-violeta-900 text-white">
+  <div class="contenedor py-16 md:py-24">
+    <h2 class="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-extrabold tracking-tight text-balance">
+      Primeros 100 días de gobierno
+    </h2>
+
+    <ol class="mt-10 grid gap-x-12 gap-y-14 md:mt-14 lg:grid-cols-3">
+      {
+        ETAPAS.map((e) => (
+          <li>
+            <h3>
+              <span class="block font-medium text-violeta-200">Primeros</span>
+              <span class="block text-5xl leading-none font-extrabold tracking-tight whitespace-nowrap tabular-nums xl:text-6xl">
+                {e.dias} <span class="font-light">días</span>
+              </span>
+              <span class="mt-4 block text-xl leading-tight font-bold text-balance lg:min-h-[2lh]">{e.titulo}</span>
+            </h3>
+            <ul class="mt-5 border-t-2 border-white">
+              {e.puntos.map((p) => (
+                <li class="border-b border-white/20 py-3 leading-snug">{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="cinta mt-14 bg-white py-6 pr-14 pl-5 text-xl leading-snug font-semibold text-balance text-violeta-900 md:py-8 md:pr-28 md:pl-8 md:text-2xl">
+      {CIERRE}
+    </p>
+  </div>
+</section>
