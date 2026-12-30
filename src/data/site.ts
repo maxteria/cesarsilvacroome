@@ -10,7 +10,7 @@ export const SITE = {
 /** Contacto de campaña. Lo que quede vacío no se muestra en el sitio. */
 export const CONTACT = {
   /** Solo números, con código de país. Ej.: 5492942000000 */
-  whatsapp: '',
+  whatsapp: '5491150095024',
   email: 'hola@cesarsilvacroome.ar',
   instagram: '',
   facebook: '',
