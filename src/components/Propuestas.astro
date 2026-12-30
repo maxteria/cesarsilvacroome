@@ -1,0 +1,83 @@
+---
+import { PROPUESTAS } from '../data/propuestas';
+import { SITE, shareOnWhatsapp } from '../data/site';
+
+const enlace = (id: string, titulo: string) =>
+  shareOnWhatsapp(`${titulo}. Propuesta de ${SITE.name} para Caviahue-Copahue: ${new URL(`/#${id}`, Astro.site)}`);
+---
+
+<section id="propuestas" class="contenedor py-16 md:py-24">
+  <h2 class="max-w-[16ch] text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-extrabold tracking-tight text-balance text-violeta-900">
+    10 propuestas para Caviahue-Copahue
+  </h2>
+
+  <div class="mt-10 grid gap-x-16 md:mt-14 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <nav aria-label="Lista de propuestas" class="indice hidden lg:block">
+      <ol class="sticky top-26 text-[0.95rem] leading-snug text-violeta-950/75">
+        {
+          PROPUESTAS.map((p, i) => (
+            <li>
+              <a href={`#${p.id}`} class="grid grid-cols-[1.75rem_1fr] py-2 hover:text-violeta-900 hover:underline">
+                <span class="tabular-nums">{i + 1}</span>
+                {p.titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <ol>
+      {
+        PROPUESTAS.map((p, i) => (
+          <li
+            id={p.id}
+            data-propuesta
+            class="grid gap-x-8 gap-y-3 border-t-2 border-violeta-900 pt-6 pb-12 md:grid-cols-[6rem_minmax(0,1fr)] md:pt-8 md:pb-16"
+          >
+            <span aria-hidden="true" class="text-5xl leading-none font-extrabold tracking-tight text-violeta-500 tabular-nums md:text-7xl">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-[clamp(1.5rem,3vw,2.1rem)] leading-tight font-extrabold tracking-tight text-balance text-violeta-900">
+                {p.titulo}
+              </h3>
+              <div class="mt-4 max-w-[62ch] space-y-3 text-[1.0625rem] leading-relaxed">
+                {p.texto.map((t) => <p>{t}</p>)}
+              </div>
+              <p class="cinta mt-6 bg-violeta-900 py-4 pr-14 pl-5 text-lg leading-snug font-semibold text-balance text-white md:pr-24 md:pl-6 md:text-xl">
+                {p.cierre}
+              </p>
+              <a
+                href={enlace(p.id, p.titulo)}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Compartir por WhatsApp: ${p.titulo}`}
+                class="mt-2 inline-flex min-h-11 items-center font-semibold text-violeta-700 underline decoration-violeta-200 decoration-2 underline-offset-4 hover:decoration-violeta-700"
+              >
+                Compartir esta propuesta
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const enlaces = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.indice a')].map((a) => [a.hash.slice(1), a]),
+  );
+  const observer = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) enlaces.get(e.target.id)?.setAttribute('aria-current', 'true');
+        else enlaces.get(e.target.id)?.removeAttribute('aria-current');
+      }
+    },
+    // Una sola línea de lectura, al 30% de la pantalla: siempre hay una propuesta activa como máximo.
+    { rootMargin: '-30% 0px -70% 0px' },
+  );
+  document.querySelectorAll('[data-propuesta]').forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/lla-neuquen.png';
+---
+
+<header class="oscuro sticky top-0 z-40 bg-violeta-900 text-white">
+  <div class="contenedor flex h-18 items-center justify-between gap-2">
+    <a href="/" aria-label="La Libertad Avanza Neuquén, ir al inicio" class="shrink-0">
+      <Image src={logo} alt="" width={186} densities={[1, 2]} loading="eager" class="h-11 w-auto min-[380px]:h-13" />
+    </a>
+    <nav aria-label="Principal" class="flex items-center text-sm min-[380px]:gap-1 min-[380px]:text-[0.95rem] font-semibold sm:gap-4">
+      <a href="/#propuestas" class="flex min-h-11 items-center px-1.5 min-[380px]:px-2 underline-offset-8 hover:underline">Propuestas</a>
+      <a href="/#compromiso" class="flex min-h-11 items-center px-1.5 min-[380px]:px-2 underline-offset-8 hover:underline">Compromiso</a>
+    </nav>
+  </div>
+</header>

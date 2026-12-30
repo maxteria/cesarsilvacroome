@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import retrato from '../assets/cesar-silva-croome.png';
+import { SITE, shareOnWhatsapp } from '../data/site';
+
+const compartir = shareOnWhatsapp(
+  `César Silva Croome, candidato a intendente de Caviahue-Copahue. Conocé sus 10 propuestas: ${Astro.site}`,
+);
+const ecos = ['opacity-60', 'opacity-30', 'opacity-10'];
+---
+
+<section class="oscuro fondo-flyer relative overflow-hidden text-white">
+  <div class="contenedor grid items-end pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:pt-10">
+    <div class="relative z-10 whitespace-nowrap text-[clamp(2.6rem,6.6vw,5.5rem)] leading-[1.08] tracking-tight md:self-center md:pb-28">
+      <p class="font-light">ES <strong class="font-extrabold">AHORA</strong></p>
+      {
+        ecos.map((opacidad, i) => (
+          <p aria-hidden="true" class:list={['font-light', opacidad, i > 0 && 'hidden md:block']}>
+            ES <strong class="font-extrabold">AHORA</strong>
+          </p>
+        ))
+      }
+    </div>
+    <Image
+      src={retrato}
+      alt="César Silva Croome"
+      widths={[480, 768, 1000, 1229]}
+      sizes="(min-width: 1240px) 700px, (min-width: 768px) 58vw, 120vw"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      class="retrato -mt-6 aspect-[1229/892] w-[116%] max-w-none justify-self-center md:mt-0 md:w-full"
+    />
+  </div>
+
+  <div class="pie-retrato relative">
+    <div class="cinta flex w-[94%] items-center bg-white text-violeta-900 md:w-[82%]">
+      <h1
+        class="pl-[max(1.25rem,4vw)] leading-none font-light tracking-tight whitespace-nowrap uppercase min-[1240px]:pl-[calc((100vw-77.5rem)/2+3.1rem)]"
+      >
+        César <strong class="font-extrabold">Silva Croome</strong>
+      </h1>
+    </div>
+    <div class="relative -mt-px bg-violeta-900">
+      <div class="contenedor flex flex-col gap-7 pt-5 pb-10 md:pt-7 lg:flex-row lg:items-center lg:justify-between md:pb-12">
+        <div>
+          <p class="text-[clamp(1.25rem,2.6vw,1.9rem)] leading-tight">
+            Candidato a <strong class="font-bold">Intendente<br />Caviahue-Copahue</strong>
+          </p>
+          <p class="mt-3 text-violeta-200">
+            <time datetime={SITE.electionDate}>{SITE.electionLabel}</time>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 font-semibold">
+          <a href="#propuestas" class="flex min-h-13 items-center bg-white px-6 text-violeta-900 hover:bg-violeta-200">
+            Ver las 10 propuestas
+          </a>
+          <a
+            href={compartir}
+            target="_blank"
+            rel="noopener"
+            class="flex min-h-13 items-center border-2 border-white/60 px-6 hover:border-white hover:bg-white/10"
+          >
+            Compartir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

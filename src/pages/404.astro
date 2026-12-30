@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Página no encontrada · César Silva Croome" noindex>
+  <Header />
+  <main id="contenido" class="contenedor min-h-[60vh] py-24">
+    <h1 class="text-4xl font-extrabold tracking-tight text-violeta-900 md:text-5xl">No encontramos esa página</h1>
+    <p class="mt-4 text-lg">Puede que el enlace esté incompleto.</p>
+    <a href="/#propuestas" class="mt-8 inline-flex min-h-13 items-center bg-violeta-900 px-6 font-semibold text-white hover:bg-violeta-700">
+      Ver las 10 propuestas
+    </a>
+  </main>
+  <Footer />
+</Base>

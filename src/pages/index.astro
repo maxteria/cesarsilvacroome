@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Propuestas from '../components/Propuestas.astro';
+import Compromiso from '../components/Compromiso.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: Astro.site?.href,
+  image: new URL('/og.jpg', Astro.site).href,
+  description: 'Candidato a intendente de Caviahue-Copahue, Neuquén, Argentina.',
+  affiliation: { '@type': 'Organization', name: 'La Libertad Avanza Neuquén' },
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Propuestas />
+    <Compromiso />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  /* Tomados del flyer de campaña */
+  --color-violeta-950: #220e3a;
+  --color-violeta-900: #371959;
+  --color-violeta-700: #60246c;
+  --color-violeta-500: #8a3a9a;
+  --color-violeta-200: #d5c3e0;
+  --color-violeta-50: #f6f1f9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    color-scheme: light;
+  }
+  body {
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-violeta-500);
+    outline-offset: 3px;
+  }
+  .oscuro :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility contenedor {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, 4vw);
+}
+
+/* Fondo del flyer: violeta liso con un resplandor magenta detrás del retrato */
+.fondo-flyer {
+  background:
+    radial-gradient(48rem 34rem at 72% 72%, #6b2873 0%, transparent 72%),
+    radial-gradient(40rem 26rem at 0% 78%, #56205f 0%, transparent 70%),
+    var(--color-violeta-900);
+}
+
+/* El retrato se funde con el fondo por arriba y por los costados */
+.retrato {
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 13%);
+  mask-composite: intersect;
+}
+
+/* Cintas inclinadas del flyer */
+.cinta {
+  --corte: clamp(1.5rem, 5vw, 4.5rem);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--corte)) 100%, 0 100%);
+}
+
+.indice a[aria-current='true'] {
+  color: var(--color-violeta-900);
+  font-weight: 700;
+}
+
+/* La cinta del nombre tapa justo el borde inferior del retrato: sube exactamente su propio alto */
+.pie-retrato {
+  --nombre: clamp(1.45rem, 5.6vw, 4rem);
+  --alto: calc(var(--nombre) + clamp(2.5rem, 4.4vw, 3.5rem));
+  margin-top: calc(var(--alto) * -1);
+}
+.pie-retrato .cinta {
+  height: var(--alto);
+}
+.pie-retrato h1 {
+  font-size: var(--nombre);
+}

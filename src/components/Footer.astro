@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/lla-neuquen.png';
+import { CONTACT, SITE } from '../data/site';
+
+const contactos = [
+  CONTACT.whatsapp && { label: 'WhatsApp', href: `https://wa.me/${CONTACT.whatsapp}` },
+  CONTACT.instagram && { label: 'Instagram', href: CONTACT.instagram },
+  CONTACT.facebook && { label: 'Facebook', href: CONTACT.facebook },
+  CONTACT.email && { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
+].filter((c) => !!c);
+---
+
+<footer class="oscuro bg-violeta-950 text-white">
+  <div class="contenedor flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-xl font-light uppercase">César <strong class="font-extrabold">Silva Croome</strong></p>
+      <p class="mt-1 text-violeta-200">Candidato a intendente de Caviahue-Copahue</p>
+      <p class="mt-1 text-violeta-200">{SITE.electionLabel}</p>
+    </div>
+    {
+      contactos.length > 0 && (
+        <ul class="flex flex-wrap gap-x-6">
+          {contactos.map((c) => (
+            <li>
+              <a href={c.href} class="flex min-h-11 items-center font-semibold underline underline-offset-4">{c.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <Image src={logo} alt="La Libertad Avanza Neuquén" width={186} densities={[1, 2]} class="h-20 w-auto self-start md:self-center" />
+  </div>
+</footer>
